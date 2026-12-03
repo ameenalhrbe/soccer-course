@@ -25,3 +25,11 @@ centered = false
 
 [node name="Player" parent="." instance=ExtResource("4_k0juu")]
 position = Vector2(117, 87)
+control_scheme = 1
+
+[node name="Player2" parent="." instance=ExtResource("4_k0juu")]
+position = Vector2(153, 76)
+
+[node name="Player3" parent="." instance=ExtResource("4_k0juu")]
+position = Vector2(138, 115)
+control_scheme = 2
