@@ -15,7 +15,7 @@ const WALK_ANIM_THRESHOLD := 0.6
 enum ControlScheme {CPU, P1, P2}
 enum Role {GOALIE, DEFENSE, MIDFIELD, OFFENSE}
 enum SkinColor {LIGHT, MEDIUM, DARK}
-enum State {MOVING, TACKLING, RECOVERING, PREPPING_SHOT, SHOOTING, PASSING, HEADER, VOLLEY_KICK, BICYCLE_KICK, CHEST_CONTROL, HURT}
+enum State {MOVING, TACKLING, RECOVERING, PREPPING_SHOT, SHOOTING, PASSING, HEADER, VOLLEY_KICK, BICYCLE_KICK, CHEST_CONTROL, HURT, DIVING}
 
 @export var ball : Ball
 @export var control_scheme : ControlScheme
@@ -27,13 +27,16 @@ enum State {MOVING, TACKLING, RECOVERING, PREPPING_SHOT, SHOOTING, PASSING, HEAD
 @onready var animation_player : AnimationPlayer = %AnimationPlayer
 @onready var ball_detection_area : Area2D = %BallDetectionArea
 @onready var control_sprite : Sprite2D = %ControlSprite
+@onready var goalie_hands_collider : CollisionShape2D = %GoalieHandsCollider
 @onready var opponent_detection_area : Area2D = %OpponentDetectionArea
+@onready var permanent_damage_emitter_area : Area2D = %PermanentDamageEmitterArea
 @onready var player_sprite : Sprite2D = %PlayerSprite
 @onready var tackle_damage_emitter_area : Area2D = %TackleDamageEmitterArea
 @onready var teammate_detection_area : Area2D = %TeammateDetectionArea
 
-var ai_pehavior : AIBehavior = AIBehavior.new()
+var ai_pehavior_factory := AIBehaviorFactory.new()
 var country := ""
+var current_ai_pehavior : AIBehavior = null
 var current_state: PlayerState = null
 var fullname := ""
 var heading := Vector2.RIGHT
@@ -47,10 +50,13 @@ var weight_on_duty_steering := 0.0
 
 func _ready() -> void:
 	set_control_texture()
+	setup_ai_behavior()
 	switch_state(State.MOVING)
 	set_shader_properties()
-	setup_ai_behavior()
+	permanent_damage_emitter_area.monitoring = role == Role.GOALIE
+	goalie_hands_collider.disabled = role != Role.GOALIE
 	tackle_damage_emitter_area.body_entered.connect(on_tackle_player.bind())
+	permanent_damage_emitter_area.body_entered.connect(on_tackle_player.bind())
 	spawn_position = position
 
 func _process(delta: float) -> void:
@@ -79,15 +85,16 @@ func initialize(context_position: Vector2, context_ball: Ball, context_own_goal:
 	country = context_country
 
 func setup_ai_behavior() -> void:
-	ai_pehavior.setup(self, ball, opponent_detection_area)
-	ai_pehavior.name = "AI Behavior"
-	add_child(ai_pehavior)
+	current_ai_pehavior = ai_pehavior_factory.get_ai_behavior(role)
+	current_ai_pehavior.setup(self, ball, opponent_detection_area)
+	current_ai_pehavior.name = "AI Behavior"
+	add_child(current_ai_pehavior)
 
 func switch_state(state: State, state_data: PlayerStateData = PlayerStateData.new()) -> void:
 	if current_state != null:
 		current_state.queue_free()
 	current_state = state_factory.get_fresh_state(state)
-	current_state.setup(self, state_data, animation_player, ball, teammate_detection_area, ball_detection_area, own_goal, target_goal, tackle_damage_emitter_area, ai_pehavior)
+	current_state.setup(self, state_data, animation_player, ball, teammate_detection_area, ball_detection_area, own_goal, target_goal, tackle_damage_emitter_area, current_ai_pehavior)
 	current_state.state_transition_requested.connect(switch_state.bind())
 	current_state.name = "PlayerStateMachine: " + str(state)
 	call_deferred("add_child", current_state)
@@ -141,6 +148,9 @@ func set_control_texture() -> void:
 func is_facing_target_goal() -> bool:
 	var direction_to_target_goal := position.direction_to(target_goal.position)
 	return heading.dot(direction_to_target_goal) > 0
+
+func can_carry_ball() -> bool:
+	return current_state != null and current_state.can_carry_ball()
 
 func on_tackle_player(player: Player) -> void:
 	if player != self and player.country != country and player == ball.carrier:

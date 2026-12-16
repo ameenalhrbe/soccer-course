@@ -132,6 +132,6 @@ collision_mask = 0
 polygon = PackedVector2Array(15, -2, 29, -1, 12, 109, 1, 111)
 
 [node name="Ball" parent="ActorsContainer" instance=ExtResource("5_71j4m")]
-position = Vector2(432, 114)
+position = Vector2(404, 102)
 friction_air = 0.0
 friction_ground = 0.0
