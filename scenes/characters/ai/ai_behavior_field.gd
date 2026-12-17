@@ -1,6 +1,7 @@
 class_name AIBehaviorField
 extends AIBehavior
 
+
 const PASS_PROBABILITY := 0.05
 const SHOT_DISTANCE := 150
 const SHOT_PROBABILITY := 0.3
@@ -33,10 +34,11 @@ func perform_ai_decisions() -> void:
 		if player.position.distance_to(target) < SHOT_DISTANCE and randf() < SHOT_PROBABILITY:
 			face_towards_target_goal()
 			var shot_direction := player.position.direction_to(player.target_goal.get_random_target_position())
-			var data = PlayerStateData.build().set_shot_power(player.power).set_shot_direction(shot_direction)
+			var data := PlayerStateData.build().set_shot_power(player.power).set_shot_direction(shot_direction)
 			player.switch_state(Player.State.SHOOTING, data)
 		elif randf() < PASS_PROBABILITY and has_opponents_nearby() and has_teammate_in_view():
 			player.switch_state(Player.State.PASSING)
+
 			
 
 func get_onduty_steering_force() -> Vector2:
@@ -55,10 +57,12 @@ func get_assist_formation_steering_force() -> Vector2:
 	var weight := get_bicircular_weight(player.position, assist_destination, 30, 0.2, 60, 1)
 	return weight * direction
 
+
 func get_ball_proximity_steering_force() -> Vector2:
 	var weight := get_bicircular_weight(player.position, ball.position, 50, 1, 120, 0)
 	var direction := player.position.direction_to(ball.position)
 	return weight * direction
+
 
 func get_spawn_steering_force() -> Vector2:
 	var weight := get_bicircular_weight(player.position, player.spawn_position, 30, 0, 100, 1)
