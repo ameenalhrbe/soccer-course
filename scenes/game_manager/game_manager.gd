@@ -1,6 +1,6 @@
 extends Node
 
-const DURATION_GAME_SEC := 1 # 2 * 60 
+const DURATION_GAME_SEC :=  2 * 60 
 
 enum State {IN_PLAY, SCORED, RESET, KICKOFF, OVERTIME, GAMEOVER}
 
@@ -12,6 +12,7 @@ var time_left : float
 
 func _ready() -> void:
 	time_left = DURATION_GAME_SEC
+	switch_state(State.IN_PLAY)
 
 func switch_state(state: State, data: GameStateData = GameStateData.new()) -> void:
 	if current_state != null:
