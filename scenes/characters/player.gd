@@ -54,7 +54,6 @@ var weight_on_duty_steering := 0.0
 func _ready() -> void:
 	set_control_texture()
 	setup_ai_behavior()
-	switch_state(State.MOVING)
 	set_shader_properties()
 	permanent_damage_emitter_area.monitoring = role == Role.GOALIE
 	goalie_hands_collider.disabled = role != Role.GOALIE
@@ -62,6 +61,9 @@ func _ready() -> void:
 	permanent_damage_emitter_area.body_entered.connect(on_tackle_player.bind())
 	spawn_position = position
 	GameEvents.team_scored.connect(on_team_scored.bind())
+	var initial_position := kickoff_position if country == GameManager.countries[0] else spawn_position
+	switch_state(State.RESETING, PlayerStateData.build().set_reset_position(initial_position))
+
 
 func _process(delta: float) -> void:
 	flip_sprites()
@@ -88,6 +90,7 @@ func initialize(context_position: Vector2, context_kickoff_position: Vector2, co
 	fullname = context_player_data.full_name
 	heading = Vector2.LEFT if target_goal.position.x < position.x else  Vector2.RIGHT
 	country = context_country
+	
 
 	
 
@@ -145,6 +148,10 @@ func flip_sprites() -> void:
 		tackle_damage_emitter_area.scale.x = -1
 		opponent_detection_area.scale.x = -1
 
+func set_control_scheme(scheme: ControlScheme) -> void:
+	control_scheme = scheme
+	set_control_texture()
+
 func set_sprite_visibility() -> void:
 	control_sprite.visible = has_ball() or not control_scheme == ControlScheme.CPU
 
@@ -163,6 +170,7 @@ func set_control_texture() -> void:
 func get_pass_request(player: Player) -> void:
 	if ball.carrier == self and current_state != null and current_state.can_pass():
 		switch_state(Player.State.PASSING, PlayerStateData.build().set_pass_target(player))
+
 func is_facing_target_goal() -> bool:
 	var direction_to_target_goal := position.direction_to(target_goal.position)
 	return heading.dot(direction_to_target_goal) > 0
