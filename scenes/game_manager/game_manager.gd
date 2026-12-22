@@ -4,10 +4,10 @@ const DURATION_GAME_SEC := 2 * 60
 
 enum State {IN_PLAY, SCORED, RESET, KICKOFF, OVERTIME, GAMEOVER}
 
-var countries : Array[String] = ["SAUDI", "YEMEN"]
+var countries : Array[String] = ["SAUDI", "EMIRATES"]
 var current_state : GameState = null
 var player_setup : Array[String] = ["SAUDI", ""]
-var score := [0, 0]
+var score : Array[int] = [0, 0]
 var state_factory := GameStateFactory.new()
 var time_left : float
 

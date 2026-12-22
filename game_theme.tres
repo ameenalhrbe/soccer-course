@@ -1,0 +1,8 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://d1kngfmqkm3nq"]
+
+[ext_resource type="FontFile" uid="uid://b03g2e871kdnk" path="res://assets/fonts/Arabic Pixel 2.ttf" id="1_1fvms"]
+
+[resource]
+Label/colors/font_color = Color(1, 1, 0, 1)
+Label/font_sizes/font_size = 8
+Label/fonts/font = ExtResource("1_1fvms")

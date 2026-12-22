@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qosjfn1jmyxa"
-path="res://.godot/imported/flag-argentina.png-6e8ad07e69e1f8f0a827809dac194532.ctex"
+uid="uid://c1poul5ptyqhh"
+path="res://.godot/imported/flag-oman.png-229d50b9f96e8196df769e584acca299.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/ui/flags/flag-argentina.png"
-dest_files=["res://.godot/imported/flag-argentina.png-6e8ad07e69e1f8f0a827809dac194532.ctex"]
+source_file="res://assets/art/ui/flags/flag-oman.png"
+dest_files=["res://.godot/imported/flag-oman.png-229d50b9f96e8196df769e584acca299.ctex"]
 
 [params]
 

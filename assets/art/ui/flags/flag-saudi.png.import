@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://betw7vdq2kits"
-path="res://.godot/imported/flag-france.png-eb9fa4d74a76d660e7c63261ea572e3e.ctex"
+path="res://.godot/imported/flag-saudi.png-49653e180207129d6d6de541684aab9f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/ui/flags/flag-france.png"
-dest_files=["res://.godot/imported/flag-france.png-eb9fa4d74a76d660e7c63261ea572e3e.ctex"]
+source_file="res://assets/art/ui/flags/flag-saudi.png"
+dest_files=["res://.godot/imported/flag-saudi.png-49653e180207129d6d6de541684aab9f.ctex"]
 
 [params]
 
