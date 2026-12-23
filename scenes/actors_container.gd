@@ -94,6 +94,7 @@ func chack_for_kickoff_readiness() -> void:
 	GameEvents.kickoff_ready.emit()
 
 func setup_control_schemes() -> void:
+	reset_control_schemes()
 	var p1_country := GameManager.player_setup[0]
 	if GameManager.is_coop():
 		var player_squad := squad_home if squad_home[0].country == p1_country else squad_away
@@ -108,5 +109,10 @@ func setup_control_schemes() -> void:
 		p1_squad[5].set_control_scheme(Player.ControlScheme.P1)
 		p2_squad[5].set_control_scheme(Player.ControlScheme.P2)
 
+func reset_control_schemes() -> void:
+	for squad in [squad_home, squad_away]:
+		for player: Player in squad:
+			player.set_control_scheme(Player.ControlScheme.CPU)
+	
 func on_team_reset() -> void:
 	is_chacking_for_kickoff_readiness = true
