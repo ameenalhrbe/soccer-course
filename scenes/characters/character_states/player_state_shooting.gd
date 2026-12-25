@@ -12,4 +12,5 @@ func on_animation_complete() -> void:
 	shoot_ball()
 
 func shoot_ball() -> void:
+	SoundPlayer.play(SoundPlayer.Sound.SHOT)
 	ball.shoot(stata_data.shot_direction * stata_data.shot_power)

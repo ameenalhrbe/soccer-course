@@ -15,6 +15,7 @@ func _enter_tree() -> void:
 	player.height = 0.1
 	if ball.carrier == player:
 		ball.tumble(stata_data.hurt_direction * BALL_TUMBLE_SPEED)
+		SoundPlayer.play(SoundPlayer.Sound.HURT)
 		GameEvents.impact_received.emit(player.position, false)
 
 func _process(delta: float) -> void:
